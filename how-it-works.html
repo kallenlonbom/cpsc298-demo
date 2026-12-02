@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · Fittest</title>
+<meta name="description" content="How Fittest runs evolutionary A/B tests on your site with Claude Code, PostHog, and GitHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Fittest</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="how-it-works.html" aria-current="page">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <button class="btn sm try" type="button">Try for free</button>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap page-head">
+  <span class="kicker">How it works</span>
+  <h1>Three versions in, one winner out, every round.</h1>
+  <p>Fittest runs the same method growth teams use by hand, the A/B test, and repeats it on its own. Each round keeps the best version of your page and builds two new challengers from it.</p>
+</div>
+
+<section><div class="wrap">
+  <div class="detail">
+    <div><span class="n">Step 1</span><h3>Pick a page and a goal</h3></div>
+    <div class="detail-body">
+      <p>Tell Fittest which page to work on and what counts as success: clicks on a signup button, form submissions, or purchases. That goal is the only number a round is judged on.</p>
+      <div class="code">/evolve-page <b>pricing</b>, goal: <b>clicks on "Try for free"</b></div>
+    </div>
+  </div>
+  <div class="detail">
+    <div><span class="n">Step 2</span><h3>Two challengers get written</h3></div>
+    <div class="detail-body">
+      <p>Fittest copies your page twice and rewrites one part of each copy, such as the headline, the signup form, or a section's layout. Both copies change the same part in different ways, so each round answers one clear question.</p>
+    </div>
+  </div>
+  <div class="detail">
+    <div><span class="n">Step 3</span><h3>You review the pull request</h3></div>
+    <div class="detail-body">
+      <p>Every round arrives as a GitHub pull request with the code, a written summary of what changed, and the reasoning. Merge it to launch the round, or close it and nothing happens.</p>
+    </div>
+  </div>
+  <div class="detail">
+    <div><span class="n">Step 4</span><h3>Visitors are split three ways</h3></div>
+    <div class="detail-body">
+      <p>Once merged, each visitor is randomly shown one of the three versions through a PostHog experiment, and every goal action is tracked against the version they saw.</p>
+    </div>
+  </div>
+  <div class="detail">
+    <div><span class="n">Step 5</span><h3>The winner survives</h3></div>
+    <div class="detail-body">
+      <p>When the results are statistically significant, Fittest keeps the winning version untouched and replaces the other two with new challengers built from it. If no version is clearly ahead yet, it tells you and waits.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <h2>Built on tools you already use</h2>
+    <p>No new dashboard to learn. Fittest works through your code, your analytics, and your review process.</p>
+  </div>
+  <div class="tools">
+    <div class="tool"><small>Writes the code</small><h3>Claude Code</h3><p>Reads your site, whatever it's built with, and codes each variant directly in your repo.</p></div>
+    <div class="tool"><small>Runs the test</small><h3>PostHog</h3><p>Splits traffic with a feature flag and measures your goal with a built-in experiment.</p></div>
+    <div class="tool"><small>Ships the change</small><h3>GitHub</h3><p>Every round is a pull request, so your normal review and deploy process applies.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div class="sec-head" style="margin:0">
+    <h2>A person approves every round</h2>
+    <p>A model rewarded only for clicks can drift off-brand, make promises the business can't keep, or break a page. That's why nothing reaches a visitor until someone on your team merges it.</p>
+  </div>
+  <ul class="checks">
+    <li>No invented stats, testimonials, or fake urgency</li>
+    <li>No changes to prices or legal terms</li>
+    <li>Keeps your existing fonts, colors, and styles</li>
+    <li>A log of every round, its results, and what changed</li>
+  </ul>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>See it run on your own page</h2>
+  <p>Your first round takes minutes to set up.</p>
+  <button class="btn try" type="button">Try for free →</button>
+  <span class="note">14 days free · No credit card</span>
+  <div class="thanks" hidden>You're on the list. We'll email setup steps shortly.</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Fittest</span>
+  <span class="footer-links"><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a></span>
+</div></footer>
+
+<script src="site.js"></script>
+</body>
+</html>
