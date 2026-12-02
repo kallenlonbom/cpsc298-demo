@@ -6,7 +6,7 @@
 - **Slots:** A `index.html`, B `home-b.html`, C `home-c.html`
 
 ## Round 1 · 2026-12-02
-- **PR:** _pending_
+- **PR:** https://github.com/kallenlonbom/cpsc298-demo/pull/1
 - **Launched (PR merged):** <filled in by the next run>
 - **Part changed this round:** Hero (the top section, from the kicker through the example panel)
 - **A:** original page, unchanged
