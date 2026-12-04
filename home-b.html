@@ -12,15 +12,33 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="index.html">
 <style>
-/* Slot B hero: setup card in place of the results panel */
-.setup-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.setup-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
-.setup-steps .n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 500 14px var(--mono); }
-.setup-steps li > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.setup-steps b { font-weight: 600; font-size: 16px; }
-.setup-steps span:not(.n) { font-size: 14px; color: var(--muted); }
-.setup-steps code { font: 13px/1.6 var(--mono); color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; }
-.setup-steps code em { font-style: normal; color: var(--accent); }
+/* Hero (round 1 winner, C): centered, CTA first, example round as a wide A/B/C strip */
+.hero-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding-block: 64px 80px; }
+.hero-center h1 { max-width: 16ch; }
+.hero-center > p { font-size: 19px; text-wrap: pretty; }
+.hero-center .cta-row { justify-content: center; }
+.hero-center .panel { width: 100%; margin-top: 26px; text-align: left; }
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cell { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); min-width: 0; }
+.cell small { font: 500 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.cell .name { font-weight: 500; font-size: 15px; }
+.cell .rate { font: 800 32px/1 var(--display); font-variant-numeric: tabular-nums; }
+.cell.win { border-color: var(--accent); }
+.cell.win small, .cell.win .rate { color: var(--accent); }
+.cell.win .bar span { background: var(--accent); }
+@media (max-width: 600px) {
+  .strip { grid-template-columns: 1fr; }
+  .hero-center { padding-top: 32px; }
+}
+/* Final CTA: pick a plan, each with its own trial button */
+.final .mini-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin-top: 12px; text-align: left; }
+.mini-plans .plan { padding: 22px; gap: 12px; }
+.mini-plans .plan .price { font-size: 36px; }
+.mini-plans .plan p { margin: 0; }
+.mini-plans .plan .btn { margin-top: auto; }
+@media (max-width: 860px) {
+  .final .mini-plans { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -35,25 +53,23 @@
 </div></header>
 
 <main>
-<div class="wrap hero">
-  <div class="hero-copy">
-    <span class="kicker">Evolutionary A/B testing</span>
-    <h1>Pick a page and a goal. Fittest runs the tests.</h1>
-    <p>Connect your repo and PostHog, and your first variants arrive as a pull request in minutes. After that, Fittest keeps each winner and tests new challengers against it, with your approval every round.</p>
-    <div class="cta-row">
-      <a class="btn try" href="signup.html">Try for free →</a>
-      <span class="note">14 days free · No credit card</span>
-    </div>
+<div class="wrap hero-center">
+  <span class="kicker">Evolutionary A/B testing</span>
+  <h1>Stop guessing which version of your page converts.</h1>
+  <p>Fittest shows three versions of your page to real visitors, keeps the one that wins, and builds the next challengers from it. You approve every round before it ships.</p>
+  <div class="cta-row">
+    <a class="btn try" href="signup.html">Try for free →</a>
+    <span class="note">14 days free · No credit card</span>
   </div>
 
-  <div class="panel" aria-label="Setting up your first round">
-    <div class="panel-head"><b>Your first round</b><span>setup: minutes</span></div>
-    <ol class="setup-steps">
-      <li><span class="n">1</span><div><b>Connect GitHub and PostHog</b><span>Use the accounts you already have.</span></div></li>
-      <li><span class="n">2</span><div><b>Pick a page and a goal</b><code>/evolve-page <em>pricing</em>, goal: <em>clicks on "Try for free"</em></code></div></li>
-      <li><span class="n">3</span><div><b>Merge the pull request</b><span>Three versions go live, and visitors are split between them.</span></div></li>
-    </ol>
-    <div class="panel-foot"><span>Every round after that arrives as a new PR.</span><a class="btn sm try" href="signup.html">Try for free</a></div>
+  <div class="panel" aria-label="Example test round">
+    <div class="panel-head"><b>Example · Round 4 · Pricing page CTA</b><span>goal: click-through</span></div>
+    <div class="strip">
+      <div class="cell"><small>A · original</small><div class="name">“Sign up”</div><div class="rate">5.6%</div><div class="bar"><span style="width:56%"></span></div></div>
+      <div class="cell"><small>B</small><div class="name">“Get started”</div><div class="rate">6.1%</div><div class="bar"><span style="width:61%"></span></div></div>
+      <div class="cell win"><small>C · winner</small><div class="name">“Start my free trial”</div><div class="rate">8.2%</div><div class="bar"><span style="width:82%"></span></div></div>
+    </div>
+    <div class="panel-foot"><span>p = 0.012 · C survives, 2 new challengers drafted</span><a class="btn sm try" href="signup.html">Review</a></div>
   </div>
 </div>
 
@@ -96,10 +112,29 @@
 </div></section>
 
 <section class="final"><div class="wrap">
-  <h2>Start your first round today</h2>
-  <p>Connect your repo and analytics, pick a page, and get your first variants in minutes.</p>
-  <a class="btn try" href="signup.html">Try for free →</a>
-  <span class="note">14 days free · No credit card</span>
+  <h2>Pick a plan and start your first round</h2>
+  <p>Every plan starts with a 14-day free trial and no credit card. You can switch plans or cancel anytime during the trial.</p>
+  <div class="mini-plans">
+    <div class="plan">
+      <div class="plan-top"><h3>Starter</h3></div>
+      <div class="price">$49<span> / month after trial</span></div>
+      <p>1 page under test</p>
+      <a class="btn ghost try" href="signup.html?plan=starter">Try for free</a>
+    </div>
+    <div class="plan featured">
+      <div class="plan-top"><h3>Growth</h3><span class="tag">most popular</span></div>
+      <div class="price">$149<span> / month after trial</span></div>
+      <p>Up to 5 pages under test</p>
+      <a class="btn try" href="signup.html?plan=growth">Try for free</a>
+    </div>
+    <div class="plan">
+      <div class="plan-top"><h3>Scale</h3></div>
+      <div class="price">$399<span> / month after trial</span></div>
+      <p>Unlimited pages under test</p>
+      <a class="btn ghost try" href="signup.html?plan=scale">Try for free</a>
+    </div>
+  </div>
+  <a class="note" href="pricing.html">Compare everything in each plan →</a>
 </div></section>
 </main>
 
