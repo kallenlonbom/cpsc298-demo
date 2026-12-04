@@ -28,7 +28,7 @@
 ## Round 3 · 2026-12-04
 - **Previous round's winner:** B, chosen by user (test mode)
 - **Round 2 results:** n/a (test mode: no exposures or conversions were measured)
-- **PR:** <filled in after the PR opens>
+- **PR:** https://github.com/kallenlonbom/cpsc298-demo/pull/6
 - **Launched (PR merged):** <filled in by the next run>
 - **Part changed this round:** the "One loop, on repeat" section right under the hero. Both challengers also end it with the same new "Try for free" button and "14 days free · No credit card" note, so A and C differ only in how the loop is explained.
 - **B:** champion from round 2, unchanged
