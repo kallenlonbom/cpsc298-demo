@@ -17,7 +17,7 @@
 ## Round 2 · 2026-12-04
 - **Previous round's winner:** C, chosen by user (test mode)
 - **Round 1 results:** n/a (test mode: no exposures or conversions were measured)
-- **PR:** <filled in after the PR opens>
+- **PR:** https://github.com/kallenlonbom/cpsc298-demo/pull/5
 - **Launched (PR merged):** <filled in by the next run>
 - **Part changed this round:** final call-to-action section (the last "Try for free" block above the footer)
 - **C:** champion from round 1, unchanged
