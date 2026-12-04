@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fittest · Landing pages that improve themselves</title>
+<meta name="description" content="Fittest A/B tests new versions of your page, keeps the winner, and breeds the next round from it. You approve every change.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Slot B hero: centered, CTA-first, with a three-step start strip */
+.hero.hero-focus { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 48px; padding-block: 80px 88px; }
+.hero-focus .hero-copy { align-items: center; max-width: 860px; }
+.hero-focus h1 { font-size: clamp(40px, 7vw, 76px); }
+.hero-focus .hero-copy p { margin-inline: auto; }
+.hero-focus .cta-row { justify-content: center; }
+.hero-focus .cta-row .btn { font-size: 19px; padding: 18px 34px; }
+.start-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; max-width: 880px; }
+.start-steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; gap: 12px; text-align: left; font-weight: 500; font-size: 15px; }
+.start-steps li span { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 500 13px/28px var(--mono); text-align: center; }
+@media (max-width: 860px) {
+  .hero.hero-focus { gap: 36px; padding-block: 48px 64px; }
+  .start-steps { grid-template-columns: 1fr; max-width: 420px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Fittest</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <button class="btn sm try" type="button">Try for free</button>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap hero hero-focus">
+  <div class="hero-copy">
+    <span class="kicker">Evolutionary A/B testing</span>
+    <h1>Stop guessing which version of your page converts.</h1>
+    <p>Fittest writes new versions of your page, tests them on real visitors, and keeps whichever converts best. Then it does it again. You approve every change before it ships.</p>
+    <div class="cta-row">
+      <button class="btn try" type="button">Try for free →</button>
+    </div>
+    <span class="note">14 days free · No credit card</span>
+    <div class="thanks" hidden>You're on the list. We'll email setup steps shortly.</div>
+  </div>
+
+  <ol class="start-steps" aria-label="Getting started">
+    <li><span>1</span>Connect your repo and analytics</li>
+    <li><span>2</span>Pick a page and a goal</li>
+    <li><span>3</span>Get your first variants in minutes</li>
+  </ol>
+</div>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <h2>One loop, on repeat</h2>
+    <p>Point Fittest at a page and a goal. It handles the rest of the testing cycle.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n">1 · Generate</span><h3>Write variants</h3><p>Drafts new versions of a headline, button, or form, coded straight into your repo.</p></div>
+    <div class="step"><span class="n">2 · Launch</span><h3>Split traffic</h3><p>Runs them as an A/B test through your analytics, with visitors assigned at random.</p></div>
+    <div class="step"><span class="n">3 · Measure</span><h3>Wait for significance</h3><p>Calls a winner only when the difference is statistically real.</p></div>
+    <div class="step"><span class="n">4 · Evolve</span><h3>Breed the next round</h3><p>Keeps the winner and turns the losers into fresh challengers. Then it starts again.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div class="sec-head" style="margin:0">
+    <h2>Nothing goes live without you</h2>
+    <p>An optimizer only sees a number. You see the brand, the customer, and the legal risk. Every new variant arrives as a pull request, and nothing ships until a person merges it.</p>
+  </div>
+  <ul class="checks">
+    <li>Preview each variant before launch</li>
+    <li>Block claims, pricing, or wording you don't allow</li>
+    <li>Every change is a readable GitHub pull request</li>
+    <li>Roll back any round by reverting one PR</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head" style="margin:0">
+    <h2>Evolution works on real websites</h2>
+    <p>Published research on evolutionary page optimization raised one site's conversion rate from 5.61% to 8.22% by combining and mutating the best-performing changes.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>+46%</b><span>relative lift in that study</span></div>
+    <div class="stat"><b>3</b><span>versions tested each round</span></div>
+    <div class="stat"><b>0</b><span>changes shipped without approval</span></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Start your first round today</h2>
+  <p>Connect your repo and analytics, pick a page, and get your first variants in minutes.</p>
+  <button class="btn try" type="button">Try for free →</button>
+  <span class="note">14 days free · No credit card</span>
+  <div class="thanks" hidden>You're on the list. We'll email setup steps shortly.</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Fittest</span>
+  <span class="footer-links"><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a></span>
+</div></footer>
+
+<script src="site.js"></script>
+</body>
+</html>
