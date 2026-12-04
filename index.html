@@ -28,15 +28,31 @@
   .strip { grid-template-columns: 1fr; }
   .hero-center { padding-top: 32px; }
 }
-/* Final CTA: split, with the trial terms in a card */
-.final-terms { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
-.final-terms > * { min-width: 0; }
-.final-copy { display: flex; flex-direction: column; gap: 20px; }
-.terms .checks { gap: 0; }
-.terms .checks li { padding: 13px 0; border-top: 1px solid var(--line); }
-.terms .checks li::before { margin-top: 3px; }
+/* Final CTA: pick a plan, each with its own trial button */
+.final .mini-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin-top: 12px; text-align: left; }
+.mini-plans .plan { padding: 22px; gap: 12px; }
+.mini-plans .plan .price { font-size: 36px; }
+.mini-plans .plan p { margin: 0; }
+.mini-plans .plan .btn { margin-top: auto; }
 @media (max-width: 860px) {
-  .final-terms { grid-template-columns: 1fr; gap: 36px; }
+  .final .mini-plans { grid-template-columns: 1fr; }
+}
+/* Loop section: your part vs Fittest's part, then a CTA */
+.roles { display: grid; grid-template-columns: 1fr 1.7fr; gap: 20px; }
+.role { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.role.you { border-color: var(--accent); }
+.role-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; counter-reset: step; }
+.role.fittest .role-steps { grid-template-columns: 1fr 1fr; }
+.role-steps li { counter-increment: step; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.role-steps li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 500 13px var(--mono); margin-bottom: 4px; }
+.role-steps h3 { font-size: 18px; }
+.role-steps p { font-size: 15px; }
+.loop-cta { margin-top: 36px; }
+@media (max-width: 860px) {
+  .roles { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .role.fittest .role-steps { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -74,14 +90,30 @@
 
 <section><div class="wrap">
   <div class="sec-head">
-    <h2>One loop, on repeat</h2>
-    <p>Point Fittest at a page and a goal. It handles the rest of the testing cycle.</p>
+    <h2>You make two decisions. Fittest does the rest.</h2>
+    <p>You pick what to test and approve what ships. Everything in between runs on its own, round after round.</p>
   </div>
-  <div class="steps">
-    <div class="step"><span class="n">1 · Generate</span><h3>Write variants</h3><p>Drafts new versions of a headline, button, or form, coded straight into your repo.</p></div>
-    <div class="step"><span class="n">2 · Launch</span><h3>Split traffic</h3><p>Runs them as an A/B test through your analytics, with visitors assigned at random.</p></div>
-    <div class="step"><span class="n">3 · Measure</span><h3>Wait for significance</h3><p>Calls a winner only when the difference is statistically real.</p></div>
-    <div class="step"><span class="n">4 · Evolve</span><h3>Breed the next round</h3><p>Keeps the winner and turns the losers into fresh challengers. Then it starts again.</p></div>
+  <div class="roles">
+    <div class="role you">
+      <span class="kicker">Your part</span>
+      <ol class="role-steps">
+        <li><h3>Pick a page and a goal</h3><p>For example, clicks on "Try for free" on your pricing page.</p></li>
+        <li><h3>Merge the pull request</h3><p>Each round arrives as a PR. Merge it to launch the round, or close it and nothing happens.</p></li>
+      </ol>
+    </div>
+    <div class="role fittest">
+      <span class="kicker">Fittest's part, every round</span>
+      <ol class="role-steps">
+        <li><h3>Write variants</h3><p>Drafts new versions of a headline, button, or form, coded straight into your repo.</p></li>
+        <li><h3>Split traffic</h3><p>Runs them as an A/B test through your analytics, with visitors assigned at random.</p></li>
+        <li><h3>Wait for significance</h3><p>Calls a winner only when the difference is statistically real.</p></li>
+        <li><h3>Breed the next round</h3><p>Keeps the winner and turns the losers into fresh challengers. Then it starts again.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="cta-row loop-cta">
+    <a class="btn try" href="signup.html">Try for free →</a>
+    <span class="note">14 days free · No credit card</span>
   </div>
 </div></section>
 
@@ -110,24 +142,30 @@
   </div>
 </div></section>
 
-<section><div class="wrap final-terms">
-  <div class="final-copy">
-    <h2>Try it on your own page, free for 14 days</h2>
-    <p>Connect your repo and analytics, pick a page, and get your first variants in minutes. Here's exactly how the trial works.</p>
-    <div class="cta-row">
-      <a class="btn try" href="signup.html">Try for free →</a>
+<section class="final"><div class="wrap">
+  <h2>Pick a plan and start your first round</h2>
+  <p>Every plan starts with a 14-day free trial and no credit card. You can switch plans or cancel anytime during the trial.</p>
+  <div class="mini-plans">
+    <div class="plan">
+      <div class="plan-top"><h3>Starter</h3></div>
+      <div class="price">$49<span> / month after trial</span></div>
+      <p>1 page under test</p>
+      <a class="btn ghost try" href="signup.html?plan=starter">Try for free</a>
+    </div>
+    <div class="plan featured">
+      <div class="plan-top"><h3>Growth</h3><span class="tag">most popular</span></div>
+      <div class="price">$149<span> / month after trial</span></div>
+      <p>Up to 5 pages under test</p>
+      <a class="btn try" href="signup.html?plan=growth">Try for free</a>
+    </div>
+    <div class="plan">
+      <div class="plan-top"><h3>Scale</h3></div>
+      <div class="price">$399<span> / month after trial</span></div>
+      <p>Unlimited pages under test</p>
+      <a class="btn ghost try" href="signup.html?plan=scale">Try for free</a>
     </div>
   </div>
-  <div class="panel terms" aria-label="How the free trial works">
-    <div class="panel-head"><b>Your free trial</b><span>14 days · any plan</span></div>
-    <ul class="checks">
-      <li>Every plan is free for the first 14 days</li>
-      <li>No credit card to start</li>
-      <li>We ask before the trial ends whether you want to continue</li>
-      <li>Cancel during the trial and you won't be charged</li>
-      <li>Switch plans anytime during the trial</li>
-    </ul>
-  </div>
+  <a class="note" href="pricing.html">Compare everything in each plan →</a>
 </div></section>
 </main>
 

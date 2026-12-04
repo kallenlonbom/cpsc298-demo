@@ -18,8 +18,19 @@
 - **Previous round's winner:** C, chosen by user (test mode)
 - **Round 1 results:** n/a (test mode: no exposures or conversions were measured)
 - **PR:** https://github.com/kallenlonbom/cpsc298-demo/pull/5
-- **Launched (PR merged):** <filled in by the next run>
+- **Launched (PR merged):** 2026-12-04 21:26 UTC
 - **Part changed this round:** final call-to-action section (the last "Try for free" block above the footer)
 - **C:** champion from round 1, unchanged
 - **A:** copy of C + a trial-terms final CTA. The section becomes a split: the headline "Try it on your own page, free for 14 days" with the CTA on the left, and a "Your free trial" card on the right listing how the trial works (any plan free for 14 days, no credit card, we ask before it ends, cancel without charge, switch plans anytime). C's `noindex` and canonical tags are left out because A is the homepage URL.
 - **B:** copy of C + a plan-picker final CTA. The headline becomes "Pick a plan and start your first round", and the single button is replaced by compact Starter, Growth, and Scale cards (prices and page limits as on the pricing page), each with its own "Try for free" button that preselects that plan on the signup page, plus a link to the full pricing page.
+- **Results:** B won, chosen by user (test mode, no measured data)
+
+## Round 3 · 2026-12-04
+- **Previous round's winner:** B, chosen by user (test mode)
+- **Round 2 results:** n/a (test mode: no exposures or conversions were measured)
+- **PR:** https://github.com/kallenlonbom/cpsc298-demo/pull/6
+- **Launched (PR merged):** <filled in by the next run>
+- **Part changed this round:** the "One loop, on repeat" section right under the hero. Both challengers also end it with the same new "Try for free" button and "14 days free · No credit card" note, so A and C differ only in how the loop is explained.
+- **B:** champion from round 2, unchanged
+- **A:** copy of B + a division-of-labor loop section. The headline becomes "You make two decisions. Fittest does the rest.", and the four steps are split into a "Your part" card (pick a page and a goal, merge the PR) and a "Fittest's part, every round" card (write variants, split traffic, wait for significance, breed the next round). B's `noindex` and canonical tags are left out because A is the homepage URL.
+- **C:** copy of B + a rounds-timeline loop section. The headline becomes "Every round starts from the last winner", and the four steps are replaced by three linked round cards (Round 1, Round 2, Round 3 and on) that show the winner carried forward untouched while two new challengers are written from it.

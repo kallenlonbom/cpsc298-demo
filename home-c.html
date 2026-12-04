@@ -12,7 +12,7 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="index.html">
 <style>
-/* Slot C hero: centered, CTA first, example round as a wide A/B/C strip */
+/* Hero (round 1 winner, C): centered, CTA first, example round as a wide A/B/C strip */
 .hero-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding-block: 64px 80px; }
 .hero-center h1 { max-width: 16ch; }
 .hero-center > p { font-size: 19px; text-wrap: pretty; }
@@ -29,6 +29,31 @@
 @media (max-width: 600px) {
   .strip { grid-template-columns: 1fr; }
   .hero-center { padding-top: 32px; }
+}
+/* Final CTA: pick a plan, each with its own trial button */
+.final .mini-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin-top: 12px; text-align: left; }
+.mini-plans .plan { padding: 22px; gap: 12px; }
+.mini-plans .plan .price { font-size: 36px; }
+.mini-plans .plan p { margin: 0; }
+.mini-plans .plan .btn { margin-top: auto; }
+@media (max-width: 860px) {
+  .final .mini-plans { grid-template-columns: 1fr; }
+}
+/* Loop section: timeline of rounds, winner carried forward, then a CTA */
+.rounds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+.round { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.round .n { font: 500 13px var(--mono); color: var(--accent); }
+.vers { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.round + .round .vers::before { content: "→"; position: absolute; left: -32px; top: 50%; transform: translateY(-50%); color: var(--accent); font: 500 20px/1 var(--mono); }
+.ver { font-size: 15px; font-weight: 500; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ver.win { border-color: var(--accent); }
+.ver.keep { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.round p { font-size: 15px; }
+.loop-cta { margin-top: 40px; }
+@media (max-width: 860px) {
+  .rounds { grid-template-columns: 1fr; gap: 20px; }
+  .round + .round .vers::before { content: none; }
+  .round + .round::before { content: "↓"; color: var(--accent); font: 500 20px/1 var(--mono); }
 }
 </style>
 </head>
@@ -66,14 +91,29 @@
 
 <section><div class="wrap">
   <div class="sec-head">
-    <h2>One loop, on repeat</h2>
-    <p>Point Fittest at a page and a goal. It handles the rest of the testing cycle.</p>
+    <h2>Every round starts from the last winner</h2>
+    <p>Fittest tests three versions, keeps the best one untouched, and writes two new challengers from it. The best version so far is always where the next round begins.</p>
   </div>
-  <div class="steps">
-    <div class="step"><span class="n">1 · Generate</span><h3>Write variants</h3><p>Drafts new versions of a headline, button, or form, coded straight into your repo.</p></div>
-    <div class="step"><span class="n">2 · Launch</span><h3>Split traffic</h3><p>Runs them as an A/B test through your analytics, with visitors assigned at random.</p></div>
-    <div class="step"><span class="n">3 · Measure</span><h3>Wait for significance</h3><p>Calls a winner only when the difference is statistically real.</p></div>
-    <div class="step"><span class="n">4 · Evolve</span><h3>Breed the next round</h3><p>Keeps the winner and turns the losers into fresh challengers. Then it starts again.</p></div>
+  <ol class="rounds" aria-label="How a winner carries into the next round">
+    <li class="round">
+      <span class="n">Round 1</span>
+      <div class="vers"><span class="ver">Your page</span><span class="ver">Challenger</span><span class="ver win">Challenger<span class="tag">winner</span></span></div>
+      <p>Your current page, plus two versions that each change one part, such as the headline.</p>
+    </li>
+    <li class="round">
+      <span class="n">Round 2</span>
+      <div class="vers"><span class="ver keep">Round 1 winner</span><span class="ver">Challenger</span><span class="ver">Challenger</span></div>
+      <p>The winner stays exactly as it is. Two copies of it each try a new change.</p>
+    </li>
+    <li class="round">
+      <span class="n">Round 3 and on</span>
+      <div class="vers"><span class="ver keep">Latest winner</span><span class="ver">Challenger</span><span class="ver">Challenger</span></div>
+      <p>The loop repeats. Fittest calls a winner only when the difference is statistically real.</p>
+    </li>
+  </ol>
+  <div class="cta-row loop-cta">
+    <a class="btn try" href="signup.html">Try for free →</a>
+    <span class="note">14 days free · No credit card</span>
   </div>
 </div></section>
 
@@ -103,10 +143,29 @@
 </div></section>
 
 <section class="final"><div class="wrap">
-  <h2>Start your first round today</h2>
-  <p>Connect your repo and analytics, pick a page, and get your first variants in minutes.</p>
-  <a class="btn try" href="signup.html">Try for free →</a>
-  <span class="note">14 days free · No credit card</span>
+  <h2>Pick a plan and start your first round</h2>
+  <p>Every plan starts with a 14-day free trial and no credit card. You can switch plans or cancel anytime during the trial.</p>
+  <div class="mini-plans">
+    <div class="plan">
+      <div class="plan-top"><h3>Starter</h3></div>
+      <div class="price">$49<span> / month after trial</span></div>
+      <p>1 page under test</p>
+      <a class="btn ghost try" href="signup.html?plan=starter">Try for free</a>
+    </div>
+    <div class="plan featured">
+      <div class="plan-top"><h3>Growth</h3><span class="tag">most popular</span></div>
+      <div class="price">$149<span> / month after trial</span></div>
+      <p>Up to 5 pages under test</p>
+      <a class="btn try" href="signup.html?plan=growth">Try for free</a>
+    </div>
+    <div class="plan">
+      <div class="plan-top"><h3>Scale</h3></div>
+      <div class="price">$399<span> / month after trial</span></div>
+      <p>Unlimited pages under test</p>
+      <a class="btn ghost try" href="signup.html?plan=scale">Try for free</a>
+    </div>
+  </div>
+  <a class="note" href="pricing.html">Compare everything in each plan →</a>
 </div></section>
 </main>
 
