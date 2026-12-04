@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start your free trial · Fittest</title>
+<meta name="description" content="Start a 14-day free trial of Fittest. No credit card required.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Fittest</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap signup">
+  <div class="hero-copy">
+    <span class="kicker">Free trial</span>
+    <h1>Try Fittest free for 14 days.</h1>
+    <p>Pick any plan. No credit card required, and you can switch plans or cancel anytime during the trial.</p>
+    <ul class="checks">
+      <li>We email you setup steps right away</li>
+      <li>Connect your GitHub repo and PostHog project</li>
+      <li>Pick a page and a goal, and your first variants arrive as a pull request</li>
+    </ul>
+  </div>
+
+  <div class="form-card">
+    <form class="signup-form">
+      <h2 class="form-title">Create your account</h2>
+      <div class="field">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+      </div>
+      <div class="field">
+        <label for="site">Website <span class="optional">(optional)</span></label>
+        <input id="site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="example.com">
+      </div>
+      <div class="field">
+        <label for="plan">Plan</label>
+        <select id="plan" name="plan">
+          <option value="starter">Starter · $49/month after trial</option>
+          <option value="growth" selected>Growth · $149/month after trial</option>
+          <option value="scale">Scale · $399/month after trial</option>
+        </select>
+      </div>
+      <button class="btn" type="submit">Start my free trial →</button>
+      <span class="note">14 days free · No credit card</span>
+    </form>
+
+    <div class="signup-done" tabindex="-1" hidden>
+      <h2 class="form-title">You're on the list.</h2>
+      <p>We'll email setup steps to <b class="signup-email"></b> shortly.</p>
+      <a class="btn ghost" href="how-it-works.html">See how it works</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Fittest</span>
+  <span class="footer-links"><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a></span>
+</div></footer>
+
+<script src="site.js"></script>
+</body>
+</html>
